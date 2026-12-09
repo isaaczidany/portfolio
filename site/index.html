@@ -327,7 +327,7 @@ body.crt-on::before{animation:on .7s forwards}
   </svg>
   <div id="yt"></div>
   <p>get stick bugged lol</p>
-  <a id="bugLink" href="https://www.youtube.com/watch?v=fC7oUOUEEi4">Ver o vídeo original no YouTube ↗</a>
+  <a id="bugLink" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">Ver o vídeo no YouTube ↗</a>
   <button type="button" id="bugBack">Voltar ao portfólio (Esc)</button>
 </div>
 
@@ -441,7 +441,8 @@ function collect(gi) {
     if (--left) return
     pend[i] -= gain; fill[i] = Math.min(100, fill[i] + gain); paint()
     setTimeout(() => { if (!pend[i]) bin.classList.remove('open') }, 350)
-    if (fill.every(f => f >= 100)) setTimeout(party, 900)
+    if (fill.reduce((a, b) => a + b, 0) >= 300) preload()
+    if (fill.every(f => f >= 100)) setTimeout(party, 400)
   }
   batch.forEach((c, n) => {
     flying.push({ d: c.d, x: box.left + c.c * S + S / 2, y: box.top + c.r * S + S / 2, tx: tx + (Math.random() - .5) * 30, ty, t0: now + 250 + n * 35, done: land })
@@ -476,41 +477,54 @@ const bugEl = document.getElementById('bug')
 let bugTimer = 0
 // Toca o vídeo original do YouTube. Onde a página não pode abrir sites externos em
 // iframe (ex.: dentro do Claude), o navegador bloqueia e entra a versão desenhada com música.
-const VIDEO = 'fC7oUOUEEi4'
+const VIDEO = 'dQw4w9WgXcQ', START = 1, PLAY = 7 // começa no segundo 1 e toca 7 segundos
+let playTimer = 0
+const yt = () => document.querySelector('#yt iframe')
+const send = (func, args = []) => yt()?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), '*')
+// O player é carregado escondido antes do 100%, para o vídeo começar na hora.
+function preload() {
+  if (yt()) return
+  const f = document.createElement('iframe')
+  f.src = `https://www.youtube-nocookie.com/embed/${VIDEO}?start=${START}&end=${START + PLAY}&controls=0&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`
+  f.allow = 'autoplay; encrypted-media'
+  f.title = 'Vídeo surpresa'
+  f.addEventListener('load', () => { f.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*'); if (partying) send('playVideo') })
+  document.getElementById('yt').replaceChildren(f)
+}
 function fallback() {
   if (!partying || !bugEl.classList.contains('video')) return
   bugEl.classList.remove('video'); document.getElementById('yt').replaceChildren()
   canon()
   clearTimeout(bugTimer); bugTimer = setTimeout(endParty, CHORDS.length * BEAT * 1000 + 600)
 }
-document.addEventListener('securitypolicyviolation', e => { if (/youtube/.test(e.blockedURI)) fallback() })
+let blocked = false // o navegador recusou o player (ex.: dentro do Claude)
+document.addEventListener('securitypolicyviolation', e => { if (/youtube/.test(e.blockedURI)) { blocked = true; fallback() } })
 addEventListener('message', e => {
   if (!/youtube/.test(e.origin) || !partying) return
   try {
     const m = typeof e.data === 'string' ? JSON.parse(e.data) : e.data
     const st = m.event === 'onStateChange' ? m.info : m.info?.playerState
-    if (st === 0) endParty() // vídeo terminou
+    if (st === 1 && !playTimer) playTimer = setTimeout(endParty, PLAY * 1000) // conta 7 s a partir do play
+    if (st === 0) endParty()
   } catch { /* mensagem que não é do player */ }
 })
 function party() {
   if (partying) return
   partying = true
+  preload()
   document.body.classList.add('crt-off')
   setTimeout(() => {
     bugEl.classList.add('video'); bugEl.hidden = false
-    const f = document.createElement('iframe')
-    f.src = `https://www.youtube-nocookie.com/embed/${VIDEO}?autoplay=1&controls=0&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`
-    f.allow = 'autoplay; encrypted-media'
-    f.title = 'Vídeo: get stick bugged lol'
-    f.addEventListener('load', () => f.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*'))
-    document.getElementById('yt').replaceChildren(f)
+    send('seekTo', [START, true]); send('playVideo')
     document.getElementById('bugBack').focus({ preventScroll: true })
-    bugTimer = setTimeout(endParty, 30000) // se o fim do vídeo não for avisado
+    bugTimer = setTimeout(endParty, 15000) // se o player não avisar que começou
+    if (blocked) fallback()
   }, still ? 0 : 650)
 }
 function endParty() {
   if (!partying) return
-  clearTimeout(bugTimer); partying = false
+  clearTimeout(bugTimer); clearTimeout(playTimer); playTimer = 0; partying = false
+  send('pauseVideo')
   bugEl.hidden = true; document.getElementById('yt').replaceChildren()
   document.body.classList.remove('crt-off'); document.body.classList.add('crt-on')
   setTimeout(() => document.body.classList.remove('crt-on'), 700)
