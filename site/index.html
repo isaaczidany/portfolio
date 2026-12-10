@@ -29,6 +29,46 @@ button{font:inherit;color:inherit;cursor:pointer}
 <body>
 
 <style>
+/* splash de boot: tela liga, o globo gira, o arquivo carrega e o portfólio aparece. Só na 1ª visita da sessão. */
+#splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;align-content:center;gap:18px;background:radial-gradient(ellipse at center,#06212f,var(--bg) 70%);animation:bootgone .45s ease-in 3s forwards;cursor:pointer}
+#splash::before{content:"";position:absolute;inset:0;background:#000;animation:poweron .5s ease-out forwards;pointer-events:none}
+@keyframes poweron{0%{clip-path:inset(0)}35%{clip-path:inset(0);background:linear-gradient(#000 49.5%,#dff 49.5% 50.5%,#000 50.5%)}100%{clip-path:inset(50% 0);background:#000}}
+@keyframes bootgone{to{opacity:0;visibility:hidden}}
+#splash.skip{animation:bootgone .25s ease-in forwards}
+#splash .globe{width:112px;height:112px;color:var(--ink);filter:drop-shadow(0 0 8px rgba(150,225,245,.6));opacity:0;animation:rise .5s .45s ease-out forwards}
+#splash .globe .m{animation:spin 1.6s .45s linear infinite}
+@keyframes spin{0%{rx:21px}25%{rx:2px}50%{rx:21px}75%{rx:2px}100%{rx:21px}}
+@keyframes rise{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+#splash .word{font:600 26px "IBM Plex Mono",monospace;letter-spacing:.35em;margin-right:-.35em;color:var(--hi);text-shadow:var(--glow);opacity:0;animation:rise .4s .75s ease-out forwards}
+#splash ol{list-style:none;margin:4px 0 0;padding:0;font:400 14px/1.8 "IBM Plex Mono",monospace;color:var(--dim);min-width:min(320px,80vw)}
+#splash li{opacity:0;animation:rise .2s ease-out forwards}
+#splash li:nth-child(1){animation-delay:1.05s}#splash li:nth-child(2){animation-delay:1.4s}#splash li:nth-child(3){animation-delay:1.75s}#splash li:nth-child(4){animation-delay:2.4s;color:var(--hi)}
+#splash .load{width:min(320px,80vw);height:14px;border:1.5px solid var(--ink);padding:2px;opacity:0;animation:rise .2s 1s forwards}
+#splash .load i{display:block;height:100%;width:0;background:var(--ink);box-shadow:var(--glow);animation:fillup 1.35s 1.05s steps(18,end) forwards}
+@keyframes fillup{to{width:100%}}
+#splash small{position:absolute;bottom:20px;font:400 12px "IBM Plex Mono",monospace;color:var(--dim)}
+</style>
+<div id="splash" aria-hidden="true">
+  <svg class="globe" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="24" cy="24" rx="21" ry="8" fill="none" stroke="currentColor" stroke-width="1"/><ellipse class="m" cx="24" cy="24" rx="21" ry="21" fill="none" stroke="currentColor" stroke-width="1"/><ellipse cx="24" cy="24" rx="8" ry="21" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+  <div class="word">ZIDANY</div>
+  <div class="load"><i></i></div>
+  <ol><li>&gt; ligando terminal Z-26</li><li>&gt; abrindo arquivo Isaac_Zidany</li><li>&gt; 4 pastas encontradas</li><li>&gt; pronto para refinamento</li></ol>
+  <small>clique ou tecle para pular</small>
+</div>
+<script>
+{ // pula o boot se já viu nesta sessão ou se o sistema pede menos movimento
+  const b = document.getElementById('splash'); let seen = false
+  try { seen = sessionStorage.getItem('boot') === '1'; sessionStorage.setItem('boot', '1') } catch {}
+  if (seen || matchMedia('(prefers-reduced-motion: reduce)').matches) b.remove()
+  else {
+    const skip = () => { b.classList.add('skip'); removeEventListener('keydown', skip) }
+    b.addEventListener('click', skip); addEventListener('keydown', skip)
+    b.addEventListener('animationend', e => { if (e.animationName === 'bootgone') b.remove() })
+  }
+}
+</script>
+
+<style>
 .top{padding-top:18px}
 .frame{display:flex;align-items:center;gap:16px;border:1.5px solid var(--ink);border-radius:6px;padding:10px 14px;box-shadow:var(--glow),inset var(--glow)}
 .file{font:600 clamp(16px,2.4vw,22px)/1.2 "IBM Plex Mono",monospace;color:var(--hi);text-shadow:var(--glow)}
@@ -71,6 +111,12 @@ h3{font-size:20px;color:var(--hi);margin:0}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:4px;background:none;text-decoration:none;color:var(--ink);font:500 15px "IBM Plex Mono",monospace}
 .btn.solid{background:var(--ink);color:var(--bg)}
 .btn:hover{background:var(--hi);color:var(--bg);border-color:var(--hi)}
+.idc{display:grid;grid-template-columns:clamp(132px,15vw,184px) minmax(0,1fr);grid-template-areas:"pic head" "pic text";column-gap:clamp(20px,3vw,36px);align-items:end}
+.badge{grid-area:pic;align-self:start;margin:0;position:relative;aspect-ratio:4/5;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#0b2c40,var(--scr) 70%);box-shadow:var(--glow),inset 0 0 18px rgba(150,225,245,.12)}
+.badge img{display:block;width:100%;height:100%;object-fit:cover}
+.badge figcaption{position:absolute;left:0;right:0;bottom:0;padding:3px 8px;font:500 11px "IBM Plex Mono",monospace;color:var(--hi);background:linear-gradient(transparent,rgba(2,10,16,.85))}
+.idh{grid-area:head}.idt{grid-area:text}
+@media(max-width:600px){.idc{grid-template-columns:96px minmax(0,1fr);grid-template-areas:"pic head" "text text";align-items:center}.badge figcaption{display:none}}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:30px 0}
 .facts div{background:var(--bg);padding:14px 16px}
 .facts dt{font:500 12px "IBM Plex Mono",monospace;color:var(--dim)}.facts dd{margin:2px 0 0;color:var(--hi)}
@@ -86,13 +132,17 @@ h3{font-size:20px;color:var(--hi);margin:0}
 <main class="wrap">
 
 <section class="panel" id="perfil" role="tabpanel" aria-labelledby="t-perfil">
-  <p class="tag">Pasta 01 · Perfil</p>
-  <h1>Isaac Zidany</h1>
+  <div class="idc">
+    <figure class="badge"><img src="foto.webp" alt="Foto de Isaac Zidany, de óculos e fone de ouvido" width="480" height="600"><figcaption>IZ-0126</figcaption></figure>
+    <div class="idh"><p class="tag">Pasta 01 · Perfil</p><h1>Isaac Zidany</h1></div>
+    <div class="idt">
   <p class="lead">Desenvolvedor full stack com foco em <b>React + TypeScript</b> no front e <b>Go, Python e SQL</b> no back. Construo produtos pequenos de ponta a ponta: do banco de dados ao deploy, com testes nas regras que mexem com dinheiro. Antes de programar em tempo integral, fiz suporte técnico, então escrevo pensando em quem vai usar e em quem vai dar manutenção.</p>
   <div class="btns">
     <a class="btn solid" href="#projetos" data-go="projetos">Ver projetos</a>
     <a class="btn" href="#contatos" data-go="contatos">Entrar em contato</a>
     <a class="btn" href="https://github.com/isaaczidany">GitHub ↗</a>
+  </div>
+    </div>
   </div>
   <dl class="facts">
     <div><dt>Busco</dt><dd>Dev web júnior, analista de sistemas ou suporte</dd></div>
