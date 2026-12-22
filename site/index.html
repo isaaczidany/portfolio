@@ -135,12 +135,13 @@ section{padding-top:72px}
     </div>
   </div>
   <p class="lead" data-en="Junior &lt;b&gt;React and TypeScript&lt;/b&gt; developer. I build apps from the database to the deploy: Notaí, for example, has sign-in, several companies per user, PostgreSQL with access rules and automatic deploys on every push. I came from tech support, so I write with both the user and the next maintainer in mind.">Desenvolvedor júnior de <b>React e TypeScript</b>. Faço apps do banco de dados ao deploy: o Notaí, por exemplo, tem login, várias empresas por usuário, PostgreSQL com regras de acesso e deploy automático a cada push. Vim do suporte técnico, então escrevo pensando em quem usa e em quem vai dar manutenção.</p>
-  <div class="btns"><a class="btn solid" href="#projetos" data-en="See projects">Ver projetos</a><a class="btn" href="#contatos" data-en="Contact">Contato</a><a class="btn" href="https://github.com/isaaczidany">GitHub ↗</a></div>
+  <div class="btns"><a class="btn solid" href="#projetos" data-en="See projects">Ver projetos</a><a class="btn" href="https://isaaczidany.github.io/portfolio/curriculo-isaac-zidany.pdf" data-en="Resume (PDF) ↗">Currículo (PDF) ↗</a><a class="btn" href="#contatos" data-en="Contact">Contato</a><a class="btn" href="https://github.com/isaaczidany">GitHub ↗</a></div>
   <h3 style="margin:56px 0 12px" data-en="Experience">Experiência</h3>
   <ol class="log">
-    <li><span class="mono" data-en="Jan – Jun 2026">jan – jun 2026</span><div><b data-en="Developer and support · Freelance">Desenvolvedor e suporte · Freelancer</b><p data-en="Web applications and tech support for 2 to 4 clients.">Aplicações web e suporte técnico para 2 a 4 clientes.</p></div></li>
+    <li><span class="mono" data-en="Jan – Jun 2026">jan – jun 2026</span><div><b data-en="Developer and support · Freelance">Desenvolvedor e suporte · Freelancer</b><p data-en="Custom web applications and scripts in JavaScript, TypeScript and SQL, plus remote tech support, for 2 to 4 clients.">Aplicações web e scripts sob demanda em JavaScript, TypeScript e SQL, e suporte técnico remoto, para 2 a 4 clientes.</p></div></li>
     <li><span class="mono" data-en="Aug – Dec 2025">ago – dez 2025</span><div><b data-en="Help Desk Intern · Softcom Tecnologia">Estagiário de Help Desk · Softcom Tecnologia</b><p data-en="Support for business-software customers, handling 10 to 15 tickets a day in a 4-hour shift.">Suporte a clientes de software de gestão, com 10 a 15 atendimentos por dia em turno de 4 horas.</p></div></li>
     <li><span class="mono" data-en="Dec 2025">dez 2025</span><div><b data-en="Associate degree in Systems Analysis and Development · Unopar">Tecnólogo em Análise e Desenvolvimento de Sistemas · Unopar</b></div></li>
+    <li><span class="mono" data-en="Dec 2021">dez 2021</span><div><b data-en="IT Technician (high school program) · Instituto Federal do Piauí (IFPI)">Técnico em Informática integrado ao Ensino Médio · IFPI</b></div></li>
   </ol>
 </section>
 
@@ -204,13 +205,13 @@ section{padding-top:72px}
     </li>
     <li>
       <div class="head"><h3>NØ·FIN</h3><span class="sub" data-en="offline money tracker">controle financeiro offline</span></div>
-      <p class="desc" data-en="Shows how much you can still spend this month, with fixed bills, installments, category budgets and goals. Data stays on the device, encrypted with the user&#x27;s password.">Mostra quanto ainda dá para gastar no mês, com contas fixas, parcelas, orçamento por categoria e metas. Os dados ficam no aparelho, cifrados com a senha do usuário.</p>
-      <p class="mono stack" data-en="JavaScript · PWA · Android · AES-GCM · zero dependencies">JavaScript · PWA · Android · AES-GCM · zero dependências</p>
+      <p class="desc" data-en="Shows how much you can still spend this month, with fixed bills, debts, category budgets and goals. Data stays on the device, encrypted with AES-256-GCM and a password-protected key; the app never goes online. Tests and the APK are built in GitHub Actions.">Mostra quanto ainda dá para gastar no mês, com contas fixas, dívidas, orçamento por categoria e metas. Os dados ficam no aparelho, cifrados com AES-256-GCM e chave protegida por senha; o app não usa internet. Testes e APK gerados no GitHub Actions.</p>
+      <p class="mono stack" data-en="JavaScript · Android · AES-256-GCM · GitHub Actions · zero dependencies">JavaScript · Android · AES-256-GCM · GitHub Actions · zero dependências</p>
       <div class="links"><a href="https://github.com/isaaczidany/nofin" data-en="Code ↗">Código ↗</a><a href="https://github.com/isaaczidany/nofin/releases/latest">APK ↗</a></div>
     </li>
     <li>
       <div class="head"><h3>monsgeek-linux</h3><span class="sub" data-en="keyboard configurator for Linux">configurador de teclado para Linux</span></div>
-      <p class="desc" data-en="The maker only shipped a Windows driver. I pulled the protocol out of the official driver and rewrote it in Rust: lighting, key remapping and profiles in a terminal UI, with byte-for-byte tests against the original and 498 supported keyboards.">O fabricante só tinha driver para Windows. Extraí o protocolo do driver oficial e reescrevi em Rust: iluminação, remapeamento e perfis numa interface de terminal, com testes byte a byte contra o original e 498 teclados suportados.</p>
+      <p class="desc" data-en="The maker only shipped a Windows driver. I reverse-engineered the protocol from the official driver and rewrote it in Rust: lighting, key remapping and profiles in a terminal UI. Packets match the original byte for byte across 500 random inputs; it identifies 498 keyboards and configures 314.">O fabricante só tinha driver para Windows. Extraí o protocolo do driver oficial por engenharia reversa e reescrevi em Rust: iluminação, remapeamento e perfis numa interface de terminal. Os pacotes batem byte a byte com o original em 500 entradas aleatórias; identifica 498 teclados e configura 314.</p>
       <p class="mono stack" data-en="Rust · ratatui · HID · reverse engineering">Rust · ratatui · HID · engenharia reversa</p>
       <div class="links"><a href="https://github.com/isaaczidany/monsgeek-linux" data-en="Code and install ↗">Código e instalação ↗</a></div>
     </li>
@@ -232,6 +233,7 @@ footer.col{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;pad
   <div class="mail"><span class="addr" id="addr">contato.isaaczidany@gmail.com</span><button type="button" class="btn solid" id="copy" data-en="Copy email">Copiar e-mail</button></div>
   <p class="mono" id="copied" role="status" style="margin-top:8px"></p>
   <ul class="nets">
+    <li><a href="https://isaaczidany.github.io/portfolio/curriculo-isaac-zidany.pdf" data-en="Resume &lt;span&gt;PDF ↗&lt;/span&gt;">Currículo <span>PDF ↗</span></a></li>
     <li><a href="https://www.linkedin.com/in/isaac-zidany">LinkedIn <span>in/isaac-zidany ↗</span></a></li>
     <li><a href="https://github.com/isaaczidany">GitHub <span>isaaczidany ↗</span></a></li>
   </ul>
