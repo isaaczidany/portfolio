@@ -3,7 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Isaac Zidany · Portfólio</title>
+<title>Isaac Zidany · Desenvolvedor React e TypeScript</title>
+<meta name="description" content="Desenvolvedor júnior de React e TypeScript em Teresina, PI. Projetos no ar, com demo para testar: Notaí, NØ·FIN e monsgeek-linux.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Isaac Zidany · Desenvolvedor React e TypeScript">
+<meta property="og:description" content="Desenvolvedor júnior em Teresina, PI. Faço apps do banco de dados ao deploy. Projetos no ar, com demo para testar.">
+<meta property="og:url" content="https://isaaczidany.github.io/portfolio/">
+<meta property="og:image" content="https://isaaczidany.github.io/portfolio/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Portfólio de um desenvolvedor full stack em uma coluna só, com estética de terminal retrô de fósforo azul: um campo de números que o visitante coleta em quatro caixas numeradas, que também servem de navegação (Perfil, Stacks, Projetos e Contatos). Traz foto 3×4, experiência, stack em forma de listagem de pastas, três projetos e uma demo executável de um app de recibos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -40,20 +49,20 @@ section{padding-top:72px}
 
 <style>
 /* boot: tela liga, o globo gira, o arquivo carrega. Só na 1ª visita da sessão; clique ou tecla pula. */
-#splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;align-content:center;gap:18px;background:radial-gradient(ellipse at center,#06212f,var(--bg) 70%);animation:bootgone .4s ease-in 2.5s forwards;cursor:pointer}
+#splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;align-content:center;gap:18px;background:radial-gradient(ellipse at center,#06212f,var(--bg) 70%);animation:bootgone .35s ease-in 1.6s forwards;cursor:pointer}
 #splash::before{content:"";position:absolute;inset:0;background:#000;animation:poweron .5s ease-out forwards;pointer-events:none}
 @keyframes poweron{0%{clip-path:inset(0)}35%{clip-path:inset(0);background:linear-gradient(#000 49.5%,#dff 49.5% 50.5%,#000 50.5%)}100%{clip-path:inset(50% 0);background:#000}}
 @keyframes bootgone{to{opacity:0;visibility:hidden}}
 #splash.skip{animation:bootgone .25s ease-in forwards}
-#splash .globe{width:104px;height:104px;color:var(--ink);filter:drop-shadow(0 0 8px rgba(150,225,245,.6));opacity:0;animation:rise .5s .4s ease-out forwards}
-#splash .globe .m{animation:spin 1.6s .4s linear infinite}
+#splash .globe{width:104px;height:104px;color:var(--ink);filter:drop-shadow(0 0 8px rgba(150,225,245,.6));opacity:0;animation:rise .4s .3s ease-out forwards}
+#splash .globe .m{animation:spin 1.4s .3s linear infinite}
 @keyframes spin{0%,50%,100%{rx:21px}25%,75%{rx:2px}}
 @keyframes rise{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:none}}
-#splash .word{font:600 24px "IBM Plex Mono",monospace;letter-spacing:.35em;margin-right:-.35em;color:var(--hi);text-shadow:var(--glow);opacity:0;animation:rise .4s .65s ease-out forwards}
-#splash .load{width:min(300px,80vw);height:12px;border:1px solid var(--ink);padding:2px;opacity:0;animation:rise .2s .85s forwards}
-#splash .load i{display:block;height:100%;width:0;background:var(--ink);animation:fillup 1.2s .9s steps(16,end) forwards}
+#splash .word{font:600 24px "IBM Plex Mono",monospace;letter-spacing:.35em;margin-right:-.35em;color:var(--hi);text-shadow:var(--glow);opacity:0;animation:rise .3s .45s ease-out forwards}
+#splash .load{width:min(300px,80vw);height:12px;border:1px solid var(--ink);padding:2px;opacity:0;animation:rise .2s .55s forwards}
+#splash .load i{display:block;height:100%;width:0;background:var(--ink);animation:fillup .9s .6s steps(14,end) forwards}
 @keyframes fillup{to{width:100%}}
-#splash p{font:400 14px "IBM Plex Mono",monospace;color:var(--dim);opacity:0;animation:rise .2s 1.2s forwards}
+#splash p{font:400 14px "IBM Plex Mono",monospace;color:var(--dim);opacity:0;animation:rise .2s .8s forwards}
 #splash small{position:absolute;bottom:20px;font:400 12px "IBM Plex Mono",monospace;color:var(--dim)}
 </style>
 <div id="splash" aria-hidden="true">
@@ -121,16 +130,17 @@ section{padding-top:72px}
   <div class="hello">
     <figure class="photo"><img src="foto.webp" alt="Foto de Isaac Zidany, de óculos e fone de ouvido" data-en-alt="Photo of Isaac Zidany wearing glasses and headphones" width="480" height="600"><figcaption>IZ-0126 · 3×4</figcaption></figure>
     <div>
-      <p class="status"><span class="on" data-en="Open to work">Aberto a vagas</span><span>Teresina, PI · <span id="clock">--:--</span> UTC−3</span></p>
+      <p class="status"><span class="on" data-en="Open to developer roles">Aberto a vagas de desenvolvedor</span><span>Teresina, PI · <span id="clock">--:--</span> UTC−3</span></p>
       <h1 data-en="Hi, I&#x27;m Isaac.">Oi, eu sou o Isaac.</h1>
     </div>
   </div>
-  <p class="lead" data-en="Junior full stack developer. I build apps from the database to the deploy, with &lt;b&gt;React and TypeScript&lt;/b&gt; on the interface and &lt;b&gt;Go and SQL&lt;/b&gt; behind it. I came from tech support, so I write with both the user and the next maintainer in mind.">Desenvolvedor full stack júnior. Faço apps do banco de dados ao deploy, com <b>React e TypeScript</b> na interface e <b>Go e SQL</b> por trás. Vim do suporte técnico, então escrevo pensando em quem usa e em quem vai dar manutenção.</p>
+  <p class="lead" data-en="Junior &lt;b&gt;React and TypeScript&lt;/b&gt; developer. I build apps from the database to the deploy: Notaí, for example, has sign-in, several companies per user, PostgreSQL with access rules and automatic deploys on every push. I came from tech support, so I write with both the user and the next maintainer in mind.">Desenvolvedor júnior de <b>React e TypeScript</b>. Faço apps do banco de dados ao deploy: o Notaí, por exemplo, tem login, várias empresas por usuário, PostgreSQL com regras de acesso e deploy automático a cada push. Vim do suporte técnico, então escrevo pensando em quem usa e em quem vai dar manutenção.</p>
   <div class="btns"><a class="btn solid" href="#projetos" data-en="See projects">Ver projetos</a><a class="btn" href="#contatos" data-en="Contact">Contato</a><a class="btn" href="https://github.com/isaaczidany">GitHub ↗</a></div>
   <h3 style="margin:56px 0 12px" data-en="Experience">Experiência</h3>
   <ol class="log">
-    <li><span class="mono" data-en="Jan 2026 – now">jan 2026 – hoje</span><div><b data-en="Developer and support · Freelance">Desenvolvedor e suporte · Freelancer</b><p data-en="Custom web applications and tech support.">Aplicações web sob demanda e suporte técnico.</p></div></li>
-    <li><span class="mono" data-en="Aug – Dec 2025">ago – dez 2025</span><div><b data-en="Help Desk Intern · Softcom Tecnologia">Estagiário de Help Desk · Softcom Tecnologia</b><p data-en="Support for business-software customers: service, troubleshooting and user guidance.">Suporte a clientes de software de gestão: atendimento, diagnóstico e orientação de uso.</p></div></li>
+    <li><span class="mono" data-en="May 2026 – now">mai 2026 – hoje</span><div><b data-en="Store Assistant III · Mix Mateus">Auxiliar de Loja III · Mix Mateus</b><p data-en="Picking and packing orders for delivery.">Coleta e separação de pedidos para o delivery.</p></div></li>
+    <li><span class="mono" data-en="Jan – Jun 2026">jan – jun 2026</span><div><b data-en="Developer and support · Freelance">Desenvolvedor e suporte · Freelancer</b><p data-en="Web applications and tech support for 2 to 4 clients.">Aplicações web e suporte técnico para 2 a 4 clientes.</p></div></li>
+    <li><span class="mono" data-en="Aug – Dec 2025">ago – dez 2025</span><div><b data-en="Help Desk Intern · Softcom Tecnologia">Estagiário de Help Desk · Softcom Tecnologia</b><p data-en="Support for business-software customers, handling 10 to 15 tickets a day in a 4-hour shift.">Suporte a clientes de software de gestão, com 10 a 15 atendimentos por dia em turno de 4 horas.</p></div></li>
     <li><span class="mono" data-en="Dec 2025">dez 2025</span><div><b data-en="Associate degree in Systems Analysis and Development · Unopar">Tecnólogo em Análise e Desenvolvimento de Sistemas · Unopar</b></div></li>
   </ol>
 </section>
@@ -138,7 +148,7 @@ section{padding-top:72px}
 <style>
 .ls{margin:0;padding:20px;border:1px solid var(--line);border-radius:4px;font:400 15px/1.9 "IBM Plex Mono",monospace;overflow-x:auto}
 .ls .cmd{color:var(--dim)}
-.ls dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:0 16px;margin:8px 0 0}
+.ls dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 16px;margin:8px 0 0}
 .ls dt{color:var(--dim)}.ls dd{margin:0;color:var(--hi)}
 .ls .soon,.ls .soon+dd{color:var(--dim)}
 @media(max-width:600px){.ls dl{grid-template-columns:1fr}.ls dd{margin-bottom:8px}}
@@ -146,15 +156,14 @@ section{padding-top:72px}
 <section id="stacks">
   <p class="tag" data-en="02 · Stack">02 · Stacks</p>
   <h2 data-en="What I use">O que uso</h2>
-  <p class="lead" style="margin:12px 0 24px" data-en="Everything in white shows up in a public project below.">Tudo o que está em branco aparece em algum projeto público abaixo.</p>
+  <p class="lead" style="margin:12px 0 24px" data-en="Everything in white shows up in one of the projects below. I use AI in day-to-day development, and review and test everything that goes to production.">Tudo o que está em branco aparece em algum dos projetos abaixo. Uso IA no dia a dia de desenvolvimento, com revisão e testes de tudo que vai para produção.</p>
   <div class="ls">
     <span class="cmd">$ ls stacks/</span>
     <dl>
       <dt>front-end/</dt><dd>React · TypeScript · JavaScript · Vite · PWA</dd>
-      <dt>back-end/</dt><dd>Go · Rust · Node.js</dd>
-      <dt data-en="data/">dados/</dt><dd>PostgreSQL · Supabase · SQL</dd>
+      <dt data-en="data/back-end/">dados/back-end/</dt><dd>PostgreSQL · Supabase · SQL · Rust</dd>
       <dt>infra/</dt><dd>Git · GitHub Actions · Cloudflare · Linux</dd>
-      <dt class="soon" data-en="learning/">estudando/</dt><dd>Python · SQL Server · Redis · Docker</dd>
+      <dt class="soon" data-en="learning/">estudando/</dt><dd>Go · Node.js · Python · SQL Server · Redis · Docker</dd>
     </dl>
   </div>
 </section>
@@ -184,9 +193,9 @@ section{padding-top:72px}
   <ol class="proj">
     <li id="notai">
       <div class="head"><h3>Notaí</h3><span class="sub" data-en="sales receipts for small shops">recibos de venda para pequenos comércios</span></div>
-      <p class="desc" data-en="Logs a sale on the phone and hands the customer a branded purchase order as a PDF. Several companies per user, invite codes, per-company numbering and access rules in the database.">Registra a venda no celular e entrega ao cliente um pedido de compra em PDF com a marca da loja. Várias empresas por usuário, convite por código, numeração por empresa e regras de acesso no banco.</p>
+      <p class="desc" data-en="Mobile-first app that logs a sale on the phone and hands the customer a branded purchase order as a PDF. Several companies per user, invite codes, access rules in PostgreSQL, tests on the money logic and automatic deploys on every push.">App mobile-first que registra a venda no celular e entrega ao cliente um pedido de compra em PDF com a marca da loja. Várias empresas por usuário, convite por código, regras de acesso no PostgreSQL, testes nas regras de dinheiro e deploy automático a cada push.</p>
       <p class="mono stack">React · TypeScript · Supabase · PWA · Cloudflare</p>
-      <div class="links"><button type="button" id="dOpen" aria-expanded="false" aria-controls="win">Testar aqui ↓</button><a href="https://github.com/isaaczidany/notai" data-en="Code ↗">Código ↗</a></div>
+      <div class="links"><button type="button" id="dOpen" aria-expanded="false" aria-controls="win">Testar aqui ↓</button></div>
       <div class="win" id="win" hidden>
         <div class="wbar"><b data-en="notai · demo with sample data">notai · demo com dados de exemplo</b>
           <button type="button" id="dDesk" aria-pressed="true">Desktop</button><button type="button" id="dPhone" aria-pressed="false" data-en="Phone">Celular</button><button type="button" id="dReset" data-en="Reset">Reiniciar</button><button type="button" id="dFull" data-en="Fullscreen">Tela cheia</button>
@@ -220,7 +229,7 @@ footer.col{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;pad
 <section id="contatos">
   <p class="tag" data-en="04 · Contact">04 · Contatos</p>
   <h2 data-en="Let&#x27;s talk">Vamos conversar?</h2>
-  <p class="lead" style="margin-top:12px" data-en="I&#x27;m looking for web developer, systems analyst or support roles. Email is the fastest way to reach me.">Procuro vagas de desenvolvedor web, analista de sistemas ou suporte. E-mail é o caminho mais rápido.</p>
+  <p class="lead" style="margin-top:12px" data-en="I&#x27;m looking for junior front-end or full stack developer roles. Email is the fastest way to reach me.">Procuro vagas de desenvolvedor front-end ou full stack júnior. E-mail é o caminho mais rápido.</p>
   <div class="mail"><span class="addr" id="addr">contato.isaaczidany@gmail.com</span><button type="button" class="btn solid" id="copy" data-en="Copy email">Copiar e-mail</button></div>
   <p class="mono" id="copied" role="status" style="margin-top:8px"></p>
   <ul class="nets">
