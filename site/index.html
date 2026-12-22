@@ -263,6 +263,8 @@ body.crt-on::before{animation:on .7s forwards}
 #prize.nov .msg{display:block}
 #yt{position:absolute;inset:0;display:grid;place-items:center}#yt iframe{width:min(100vw,177.78vh);aspect-ratio:16/9;border:0}
 #prize.nov #yt{display:none}
+#unmute{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);min-height:44px;padding:0 20px;border:1px solid var(--ink);border-radius:4px;background:var(--ink);color:var(--bg);font:500 14px "IBM Plex Mono",monospace}
+#unmute[hidden]{display:none}
 #prizeBack{position:absolute;top:16px;right:16px;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:4px;background:rgba(0,0,0,.4);color:var(--hi);font:500 14px "IBM Plex Mono",monospace}
 </style>
 <nav class="dock" aria-label="Seções">
@@ -278,6 +280,7 @@ body.crt-on::before{animation:on .7s forwards}
   <div id="yt"></div>
   <p class="msg" data-en="&lt;b&gt;File 100% refined.&lt;/b&gt;Your reward is right here: &lt;a href=&quot;https://www.youtube.com/watch?v=dQw4w9WgXcQ&quot;&gt;open on YouTube ↗&lt;/a&gt;"><b>Arquivo 100% refinado.</b>Sua recompensa está aqui: <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">abrir no YouTube ↗</a></p>
   <button type="button" id="prizeBack" data-en="Back (Esc)">Voltar (Esc)</button>
+  <button type="button" id="unmute" data-en="Turn sound on" hidden>Ativar som</button>
 </div>
 
 <script>
@@ -289,8 +292,8 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // ---------- idioma: PT/EN, lembrado neste navegador ----------
 const L = {
-  pt: { open: 'Testar aqui ↓', close: 'Fechar demo ↑', copied: 'E-mail copiado.', nocopy: 'Não deu para copiar aqui. Selecione o endereço acima.', nav: 'Seções', prize: 'Arquivo 100% refinado', desk: 'Desktop' },
-  en: { open: 'Try it here ↓', close: 'Close demo ↑', copied: 'Email copied.', nocopy: "Couldn't copy here. Select the address above.", nav: 'Sections', prize: 'File 100% refined', desk: 'Desktop' },
+  pt: { open: 'Testar aqui ↓', close: 'Fechar demo ↑', copied: 'E-mail copiado.', nocopy: 'Não deu para copiar aqui. Selecione o endereço acima.', nav: 'Seções', prize: 'Arquivo 100% refinado', video: 'Vídeo surpresa', desk: 'Desktop' },
+  en: { open: 'Try it here ↓', close: 'Close demo ↑', copied: 'Email copied.', nocopy: "Couldn't copy here. Select the address above.", nav: 'Sections', prize: 'File 100% refined', video: 'Surprise video', desk: 'Desktop' },
 }
 let lang = 'pt'
 try { lang = localStorage.getItem('lang') || (navigator.language.startsWith('pt') ? 'pt' : 'en') } catch {}
@@ -431,13 +434,23 @@ const VIDEO = 'dQw4w9WgXcQ', START = 1, PLAY = 7
 let prizeTimer = 0, playTimer = 0, blocked = false
 const yt = () => document.querySelector('#yt iframe')
 const send = (func, args = []) => yt()?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), '*')
-function preload() { // o player carrega escondido antes do 100%, para começar na hora
-  if (yt()) return
+let warmed = false, playing = false, muteTimer = 0
+function preload() { // antes do 100%, já abre a conexão com o YouTube para o vídeo começar rápido
+  if (warmed) return
+  warmed = true
+  for (const h of ['https://www.youtube-nocookie.com', 'https://www.youtube.com', 'https://i.ytimg.com', 'https://googlevideo.com']) {
+    const l = document.createElement('link'); l.rel = 'preconnect'; l.href = h; l.crossOrigin = ''; document.head.append(l)
+  }
+}
+// O player só é criado na hora, já com autoplay: o clique que encheu a última caixa libera o som.
+// Se o navegador ainda assim barrar o som, toca mudo e mostra um botão para ativar.
+function play(muted) {
   const f = document.createElement('iframe')
-  f.src = `https://www.youtube-nocookie.com/embed/${VIDEO}?start=${START}&end=${START + PLAY}&controls=0&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`
-  f.allow = 'autoplay; encrypted-media'; f.title = 'Vídeo surpresa'
-  f.addEventListener('load', () => { f.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*'); if (partying) send('playVideo') })
+  f.src = `https://www.youtube-nocookie.com/embed/${VIDEO}?autoplay=1&mute=${muted ? 1 : 0}&start=${START}&end=${START + PLAY}&controls=0&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`
+  f.allow = 'autoplay; encrypted-media; fullscreen'; f.title = L[lang].video
+  f.addEventListener('load', () => f.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*'))
   document.getElementById('yt').replaceChildren(f)
+  document.getElementById('unmute').hidden = !muted
 }
 document.addEventListener('securitypolicyviolation', e => { if (/youtube/.test(e.blockedURI)) { blocked = true; if (partying) prize.classList.add('nov') } })
 addEventListener('message', e => {
@@ -445,7 +458,7 @@ addEventListener('message', e => {
   try {
     const m = typeof e.data === 'string' ? JSON.parse(e.data) : e.data
     const st = m.event === 'onStateChange' ? m.info : m.info?.playerState
-    if (st === 1 && !playTimer) playTimer = setTimeout(endParty, PLAY * 1000)
+    if (st === 1) { playing = true; clearTimeout(muteTimer); if (!playTimer) playTimer = setTimeout(endParty, PLAY * 1000) }
     if (st === 0) endParty()
   } catch { /* não é do player */ }
 })
@@ -455,14 +468,17 @@ function party() {
   document.body.classList.add('crt-off')
   setTimeout(() => {
     prize.classList.toggle('nov', blocked); prize.hidden = false
-    send('seekTo', [START, true]); send('playVideo')
+    if (!blocked) {
+      playing = false; play(false)
+      muteTimer = setTimeout(() => { if (partying && !playing && !blocked) play(true) }, 2500)
+    }
     document.getElementById('prizeBack').focus({ preventScroll: true })
     prizeTimer = setTimeout(endParty, 15000)
   }, still ? 0 : 600)
 }
 function endParty() {
   if (!partying) return
-  clearTimeout(prizeTimer); clearTimeout(playTimer); playTimer = 0; partying = false
+  clearTimeout(prizeTimer); clearTimeout(playTimer); clearTimeout(muteTimer); playTimer = 0; partying = false
   send('pauseVideo')
   prize.hidden = true; document.getElementById('yt').replaceChildren()
   document.body.classList.remove('crt-off'); document.body.classList.add('crt-on')
@@ -470,6 +486,7 @@ function endParty() {
   fill.fill(0); paint()
 }
 document.getElementById('prizeBack').addEventListener('click', endParty)
+document.getElementById('unmute').addEventListener('click', e => { send('unMute'); send('setVolume', [100]); send('playVideo'); e.currentTarget.hidden = true })
 addEventListener('keydown', e => { if (e.key === 'Escape') endParty() })
 
 const groupAt = e => {
