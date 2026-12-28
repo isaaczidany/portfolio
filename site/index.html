@@ -13,7 +13,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="Portfólio de um desenvolvedor full stack em uma coluna só, com estética de terminal retrô de fósforo azul: um campo de números que o visitante coleta em quatro caixas numeradas, que também servem de navegação (Perfil, Stacks, Projetos e Contatos). Traz foto 3×4, experiência, stack em forma de listagem de pastas, três projetos e uma demo executável de um app de recibos.">
+<meta name="claude:search" content="Portfólio de um desenvolvedor full stack em uma coluna só, com estética de terminal retrô de fósforo azul: um campo de números que o visitante coleta em quatro caixas numeradas, que também servem de navegação (Perfil, Stacks, Projetos e Contatos). Traz foto 3×4, experiência, stack em forma de listagem de pastas, quatro projetos e uma demo executável de um app de recibos. Tem uma paleta de comandos (Ctrl+K) para navegar e executar ações pelo teclado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -33,7 +33,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .col{max-width:720px;margin:0 auto;padding:0 20px}
 .tag{font:500 13px "IBM Plex Mono",monospace;color:var(--dim);margin:0 0 16px}
 h1,h2{color:var(--hi);font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
-h1{font-size:clamp(34px,6vw,48px);text-shadow:var(--glow)}h2{font-size:clamp(26px,4vw,32px)}
+h1{font-size:clamp(30px,6vw,48px);text-shadow:var(--glow)}h2{font-size:clamp(26px,4vw,32px)}
 h3{font-size:19px;color:var(--hi);margin:0;font-weight:600}
 p{margin:0}
 .mono{font:400 14px/1.6 "IBM Plex Mono",monospace;color:var(--dim)}
@@ -42,10 +42,33 @@ section{padding-top:72px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:4px;background:none;text-decoration:none;color:var(--hi);font:500 14px "IBM Plex Mono",monospace}
 .btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .btn:hover{border-color:var(--hi)}.btn.solid:hover{background:var(--hi);color:var(--bg)}
+.ic{width:1em;height:1em;flex:none;stroke:currentColor;stroke-width:2;fill:none;vertical-align:-.15em;margin-left:.25em}
+html{scrollbar-color:var(--dim) var(--bg);accent-color:var(--ink);caret-color:var(--hi)}
+::selection{background:var(--ink);color:var(--bg)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* dígitos que rolam: cada coluna é uma tira de 0 a 9 */
+.rv{display:inline-flex;height:1em;line-height:1;white-space:pre;font-variant-numeric:tabular-nums}
+.rv .d{display:block;height:1em;overflow:hidden}
+.rv .s{display:flex;flex-direction:column;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.rv .s>span{display:block;height:1em}
+#clock,#pct,.bp small{font-variant-numeric:tabular-nums}
+.btn,.bin,.lang button,.links a,.links button,.wbar button,.kbtn{transition:color .15s,background-color .15s,border-color .15s}
+.btn:not(.solid):active,.bin:active,.links a:active,.links button:active,.wbar button:not([aria-pressed=true]):active,.kbtn:active,.lang button:not([aria-pressed=true]):active{background-color:rgba(185,233,245,.14)}
+.btn.solid:active{background:var(--dim)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<!-- Ícones: Lucide (https://lucide.dev), licença ISC -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-ext" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-upc" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></symbol>
+  <symbol id="i-cmd" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+</svg>
 
 <style>
 /* boot: tela liga, o globo gira, o arquivo carrega. Só na 1ª visita da sessão; clique ou tecla pula. */
@@ -89,14 +112,18 @@ section{padding-top:72px}
 .top{display:flex;align-items:center;gap:12px;padding-top:20px;padding-bottom:14px;font:500 14px "IBM Plex Mono",monospace}
 .top b{color:var(--hi);font-weight:600}
 .meter{margin-left:auto;display:flex;align-items:center;gap:10px;white-space:nowrap;color:var(--dim)}
-.bar{width:clamp(64px,16vw,140px);height:10px;border:1px solid var(--ink);padding:1px}
+.bar{width:clamp(48px,10vw,96px);height:10px;border:1px solid var(--ink);padding:1px}
 .bar i{display:block;height:100%;background:var(--ink);transition:width .6s}
 .mark{flex:none;width:30px;height:30px}
 .lang{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;flex:none}
-.lang button{min-height:32px;min-width:38px;padding:0 8px;border:0;background:none;color:var(--dim);font:500 12px "IBM Plex Mono",monospace}
+.lang button{min-height:44px;min-width:44px;padding:0 8px;border:0;background:none;color:var(--dim);font:500 12px "IBM Plex Mono",monospace}
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .lang button:hover{color:var(--hi)}.lang button[aria-pressed=true]:hover{color:var(--bg)}
-@media(max-width:440px){.bar,.mark{display:none}}
+.kbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;min-height:44px;min-width:44px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:none;color:var(--hi);font:500 12px "IBM Plex Mono",monospace}
+.kbtn:hover{border-color:var(--hi)}.kbtn .ic{margin:0;width:15px;height:15px}
+.kbtn kbd{font:500 11px "IBM Plex Mono",monospace;color:var(--dim);border:1px solid var(--line);border-radius:3px;padding:0 4px;white-space:nowrap}
+@media(max-width:759px){.top{flex-wrap:wrap;row-gap:6px}.top .mark{display:none}.meter{order:5;width:100%;margin-left:0}.kbtn{margin-left:auto}.bar{flex:1;width:auto}}
+@media(max-width:599px){.kbtn .kl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.kbtn kbd{display:none}}
 .field{position:relative;height:clamp(140px,22vh,200px);border-block:1px solid var(--line)}
 .field canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:pan-y}
 .hint{position:absolute;right:20px;bottom:8px;font:400 12px "IBM Plex Mono",monospace;color:var(--dim);background:var(--bg);padding:0 6px;pointer-events:none}
@@ -105,6 +132,7 @@ section{padding-top:72px}
 <header class="col top">
   <b>Isaac_Zidany</b>
   <span class="meter"><span id="pct">0% refinado</span><span class="bar"><i id="pbar" style="width:0%"></i></span></span>
+  <button type="button" class="kbtn" id="kbtn" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K /"><svg class="ic" aria-hidden="true"><use href="#i-cmd"/></svg><span class="kl" data-en="Commands">Comandos</span> <kbd id="kkey">Ctrl K</kbd></button>
   <span class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></span>
   <svg class="mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="24" cy="24" r="21" stroke-width="1.5"/><ellipse cx="24" cy="24" rx="21" ry="8"/><ellipse cx="24" cy="24" rx="8" ry="21"/></svg>
 </header>
@@ -131,11 +159,11 @@ section{padding-top:72px}
     <figure class="photo"><img src="foto.webp" alt="Foto de Isaac Zidany, de óculos e fone de ouvido" data-en-alt="Photo of Isaac Zidany wearing glasses and headphones" width="480" height="600"><figcaption>IZ-0126 · 3×4</figcaption></figure>
     <div>
       <p class="status"><span class="on" data-en="Open to developer roles">Aberto a vagas de desenvolvedor</span><span>Teresina, PI · <span id="clock">--:--</span> UTC−3</span></p>
-      <h1 data-en="Hi, I&#x27;m Isaac.">Oi, eu sou o Isaac.</h1>
+      <h1 data-en="Hi, I&#x27;m Isaac, a React and TypeScript developer.">Oi, eu sou o Isaac, dev React e TypeScript.</h1>
     </div>
   </div>
-  <p class="lead" data-en="Junior &lt;b&gt;React and TypeScript&lt;/b&gt; developer. I build apps from the database to the deploy: Notaí, for example, has sign-in, several companies per user, PostgreSQL with access rules and automatic deploys on every push. I came from tech support, so I write with both the user and the next maintainer in mind.">Desenvolvedor júnior de <b>React e TypeScript</b>. Faço apps do banco de dados ao deploy: o Notaí, por exemplo, tem login, várias empresas por usuário, PostgreSQL com regras de acesso e deploy automático a cada push. Vim do suporte técnico, então escrevo pensando em quem usa e em quem vai dar manutenção.</p>
-  <div class="btns"><a class="btn solid" href="#projetos" data-en="See projects">Ver projetos</a><a class="btn" href="https://isaaczidany.github.io/portfolio/curriculo-isaac-zidany.pdf" data-en="Resume (PDF) ↗">Currículo (PDF) ↗</a><a class="btn" href="#contatos" data-en="Contact">Contato</a><a class="btn" href="https://github.com/isaaczidany">GitHub ↗</a></div>
+  <p class="lead" data-en="I build apps from the database to the deploy, like Notaí, with sign-in, several companies per user and automatic deploys. I came from tech support, so I write with both the user and the next maintainer in mind.">Faço apps do banco de dados ao deploy, como o Notaí, com login, várias empresas por usuário e deploy automático. Vim do suporte técnico, então escrevo pensando em quem usa e em quem vai dar manutenção.</p>
+  <div class="btns"><a class="btn solid" href="#projetos" data-en="See projects">Ver projetos</a><a class="btn" href="https://isaaczidany.github.io/portfolio/curriculo-isaac-zidany.pdf" data-en="Resume (PDF)&lt;svg class=&quot;ic&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-ext&quot;/&gt;&lt;/svg&gt;">Currículo (PDF)<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a><a class="btn" href="#contatos" data-en="Contact">Contato</a><a class="btn" href="https://github.com/isaaczidany">GitHub<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
   <h3 style="margin:56px 0 12px" data-en="Experience">Experiência</h3>
   <ol class="log">
     <li><span class="mono" data-en="Jan – Jun 2026">jan – jun 2026</span><div><b data-en="Developer and support · Freelance">Desenvolvedor e suporte · Freelancer</b><p data-en="Custom web applications and scripts in JavaScript, TypeScript and SQL, plus remote tech support, for 2 to 4 clients.">Aplicações web e scripts sob demanda em JavaScript, TypeScript e SQL, e suporte técnico remoto, para 2 a 4 clientes.</p></div></li>
@@ -176,12 +204,13 @@ section{padding-top:72px}
 .proj .desc{margin-top:10px;max-width:62ch}
 .proj .stack{margin-top:10px}
 .links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin-top:14px;font:500 14px "IBM Plex Mono",monospace}
-.links a,.links button{display:inline-flex;align-items:center;min-height:36px}.links button{background:none;border:0;padding:0;color:var(--hi);text-decoration:underline;text-underline-offset:3px;font:inherit}
+.links a,.links button{display:inline-flex;align-items:center;min-height:44px}.links button{background:none;border:0;padding:0;color:var(--hi);text-decoration:underline;text-underline-offset:3px;font:inherit}.links button:hover{color:#fff}
 .win{margin-top:18px;border:1px solid var(--ink);border-radius:4px;overflow:hidden;position:relative;z-index:60;background:var(--bg)}
 .win[hidden]{display:none}
 .wbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 6px 6px 12px;border-bottom:1px solid var(--line);font:500 13px "IBM Plex Mono",monospace}
 .wbar b{color:var(--hi);margin-right:auto;font-weight:500}
-.wbar button{min-height:32px;padding:0 10px;border:1px solid var(--line);background:none;border-radius:3px;font:500 12px "IBM Plex Mono",monospace}
+.wbar button{min-height:44px;min-width:44px;padding:0 10px;border:1px solid var(--line);background:none;border-radius:3px;font:500 12px "IBM Plex Mono",monospace}
+.wbar button:hover{border-color:var(--hi)}
 .wbar button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .stage{background:#E9EDF2;display:flex;justify-content:center;height:clamp(460px,72vh,620px)}
 .stage iframe{border:0;width:100%;height:100%;background:#F3F5F8}
@@ -195,7 +224,7 @@ section{padding-top:72px}
       <div class="head"><h3>Notaí</h3><span class="sub" data-en="sales receipts for small shops">recibos de venda para pequenos comércios</span></div>
       <p class="desc" data-en="Mobile-first app that logs a sale on the phone and hands the customer a branded purchase order as a PDF. Several companies per user, invite codes, access rules in PostgreSQL, tests on the money logic and automatic deploys on every push.">App mobile-first que registra a venda no celular e entrega ao cliente um pedido de compra em PDF com a marca da loja. Várias empresas por usuário, convite por código, regras de acesso no PostgreSQL, testes nas regras de dinheiro e deploy automático a cada push.</p>
       <p class="mono stack">React · TypeScript · Supabase · PWA · Cloudflare</p>
-      <div class="links"><button type="button" id="dOpen" aria-expanded="false" aria-controls="win">Testar aqui ↓</button></div>
+      <div class="links"><button type="button" id="dOpen" aria-expanded="false" aria-controls="win">Testar aqui<svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></button></div>
       <div class="win" id="win" hidden>
         <div class="wbar"><b data-en="notai · demo with sample data">notai · demo com dados de exemplo</b>
           <button type="button" id="dDesk" aria-pressed="true">Desktop</button><button type="button" id="dPhone" aria-pressed="false" data-en="Phone">Celular</button><button type="button" id="dReset" data-en="Reset">Reiniciar</button><button type="button" id="dFull" data-en="Fullscreen">Tela cheia</button>
@@ -207,19 +236,19 @@ section{padding-top:72px}
       <div class="head"><h3>Faxina</h3><span class="sub" data-en="Windows 11 optimizer, ISO builder and USB writer">otimizador do Windows 11, montador de ISO e gravador de pendrive</span></div>
       <p class="desc" data-en="A program that makes Windows 11 lighter. It has 51 tweaks in 7 groups, each showing its risk, source and how to undo it; it builds a slimmer ISO from Microsoft’s original and writes the install USB drive, checking the files at the end. On my laptop, idle memory dropped from 2.4 GB to 1.6 GB. Version 0.7, in testing.">Programa para deixar o Windows 11 mais leve. Tem 51 ajustes em 7 grupos, cada um com risco, fonte e como desfazer; cria uma ISO enxuta a partir da original da Microsoft e grava o pendrive de instalação, conferindo os arquivos no final. No meu notebook, a memória em repouso caiu de 2,4 GB para 1,6 GB. Versão 0.7, em testes.</p>
       <p class="mono stack">Rust · GPUI · wimlib · Cloudflare Pages · Supabase</p>
-      <div class="links"><a href="https://faxina-24d.pages.dev" data-en="Website and download ↗">Site e download ↗</a></div>
+      <div class="links"><a href="https://faxina-24d.pages.dev" data-en="Website and download&lt;svg class=&quot;ic&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-ext&quot;/&gt;&lt;/svg&gt;">Site e download<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
     </li>
     <li>
       <div class="head"><h3>NØ·FIN</h3><span class="sub" data-en="offline money tracker">controle financeiro offline</span></div>
       <p class="desc" data-en="Shows how much you can still spend this month, with fixed bills, debts, category budgets and goals. Data stays on the device, encrypted with AES-256-GCM and a password-protected key; the app never goes online. Tests and the APK are built in GitHub Actions.">Mostra quanto ainda dá para gastar no mês, com contas fixas, dívidas, orçamento por categoria e metas. Os dados ficam no aparelho, cifrados com AES-256-GCM e chave protegida por senha; o app não usa internet. Testes e APK gerados no GitHub Actions.</p>
       <p class="mono stack" data-en="JavaScript · Android · AES-256-GCM · GitHub Actions · zero dependencies">JavaScript · Android · AES-256-GCM · GitHub Actions · zero dependências</p>
-      <div class="links"><a href="https://nofin.pages.dev" data-en="Website and download ↗">Site e download ↗</a></div>
+      <div class="links"><a href="https://nofin.pages.dev" data-en="Website and download&lt;svg class=&quot;ic&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-ext&quot;/&gt;&lt;/svg&gt;">Site e download<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
     </li>
     <li>
       <div class="head"><h3>monsgeek-linux</h3><span class="sub" data-en="keyboard configurator for Linux">configurador de teclado para Linux</span></div>
       <p class="desc" data-en="The maker only shipped a Windows driver. I reverse-engineered the protocol from the official driver and rewrote it in Rust: lighting, key remapping and profiles in a terminal UI. Packets match the original byte for byte across 500 random inputs; it identifies 498 keyboards and configures 314.">O fabricante só tinha driver para Windows. Extraí o protocolo do driver oficial por engenharia reversa e reescrevi em Rust: iluminação, remapeamento e perfis numa interface de terminal. Os pacotes batem byte a byte com o original em 500 entradas aleatórias; identifica 498 teclados e configura 314.</p>
       <p class="mono stack" data-en="Rust · ratatui · HID · reverse engineering">Rust · ratatui · HID · engenharia reversa</p>
-      <div class="links"><a href="https://github.com/isaaczidany/monsgeek-linux" data-en="Code and install ↗">Código e instalação ↗</a></div>
+      <div class="links"><a href="https://github.com/isaaczidany/monsgeek-linux" data-en="Code and install&lt;svg class=&quot;ic&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-ext&quot;/&gt;&lt;/svg&gt;">Código e instalação<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
     </li>
   </ol>
 </section>
@@ -231,21 +260,21 @@ section{padding-top:72px}
 .nets a{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;min-height:44px}
 .nets span{color:var(--dim);font:400 14px "IBM Plex Mono",monospace}
 footer.col{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:72px;padding-bottom:16px;font:400 13px "IBM Plex Mono",monospace;color:var(--dim)}
+footer.col a{display:inline-flex;align-items:center;min-height:44px}
 </style>
 <section id="contatos">
   <p class="tag" data-en="04 · Contact">04 · Contatos</p>
   <h2 data-en="Let&#x27;s talk">Vamos conversar?</h2>
   <p class="lead" style="margin-top:12px" data-en="I&#x27;m looking for junior front-end or full stack developer roles. Email is the fastest way to reach me.">Procuro vagas de desenvolvedor front-end ou full stack júnior. E-mail é o caminho mais rápido.</p>
   <div class="mail"><span class="addr" id="addr">contato.isaaczidany@gmail.com</span><button type="button" class="btn solid" id="copy" data-en="Copy email">Copiar e-mail</button></div>
-  <p class="mono" id="copied" role="status" style="margin-top:8px"></p>
   <ul class="nets">
-    <li><a href="https://isaaczidany.github.io/portfolio/curriculo-isaac-zidany.pdf" data-en="Resume &lt;span&gt;PDF ↗&lt;/span&gt;">Currículo <span>PDF ↗</span></a></li>
-    <li><a href="https://www.linkedin.com/in/isaac-zidany">LinkedIn <span>in/isaac-zidany ↗</span></a></li>
-    <li><a href="https://github.com/isaaczidany">GitHub <span>isaaczidany ↗</span></a></li>
+    <li><a href="https://isaaczidany.github.io/portfolio/curriculo-isaac-zidany.pdf" data-en="Resume &lt;span&gt;PDF&lt;svg class=&quot;ic&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-ext&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;">Currículo <span>PDF<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></span></a></li>
+    <li><a href="https://www.linkedin.com/in/isaac-zidany">LinkedIn <span>in/isaac-zidany<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></span></a></li>
+    <li><a href="https://github.com/isaaczidany">GitHub <span>isaaczidany<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></span></a></li>
   </ul>
 </section>
 </main>
-<footer class="col"><span data-en="Handmade in HTML, CSS and JavaScript">Feito à mão em HTML, CSS e JavaScript</span><a href="#perfil" data-en="Back to top ↑">Voltar ao topo ↑</a></footer>
+<footer class="col"><span data-en="Handmade in HTML, CSS and JavaScript">Feito à mão em HTML, CSS e JavaScript</span><a href="#perfil" data-en="Back to top&lt;svg class=&quot;ic&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-up&quot;/&gt;&lt;/svg&gt;">Voltar ao topo<svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></a></footer>
 
 <style>
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--bg);border-top:1px solid var(--line)}
@@ -260,11 +289,11 @@ footer.col{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;pad
 .bin.open .lid::after{transform:rotate(28deg);border-color:var(--hi)}
 .bin.open{border-color:var(--hi)}
 .bin b{font:600 15px "IBM Plex Mono",monospace;color:var(--hi)}
-.bin span{font:500 12px "IBM Plex Mono",monospace;margin-left:6px}
+.bin>span{font:500 12px "IBM Plex Mono",monospace;margin-left:6px}
 .bp{position:relative;display:block;height:14px;margin-top:4px;border:1px solid var(--line);font-style:normal}
 .bp i{display:block;height:100%;width:0;background:var(--ink);transition:width .5s}
 .bp small{position:absolute;left:4px;top:50%;transform:translateY(-50%);font:600 10px "IBM Plex Mono",monospace;color:var(--hi);mix-blend-mode:difference}
-@media(max-width:600px){.bins{gap:6px}.bin span{display:block;margin:0;font-size:11px}}
+@media(max-width:600px){.bins{gap:6px}.bin>span{display:block;margin:0;font-size:11px}}
 #fly{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:75}
 /* 100%: a tela apaga, toca o vídeo e o portfólio volta */
 body::before{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;background:#000;opacity:0}
@@ -292,9 +321,38 @@ body.crt-on::before{animation:on .7s forwards}
   </div>
 </nav>
 <canvas id="fly" aria-hidden="true"></canvas>
+<style>
+#toast{position:fixed;left:0;right:0;bottom:calc(96px + env(safe-area-inset-bottom));z-index:80;display:flex;justify-content:center;padding:0 20px;pointer-events:none}
+#toast .box{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--hi);font:400 14px/1.5 "IBM Plex Mono",monospace;opacity:0;transform:translateY(8px);transition:opacity .2s ease-out,transform .2s ease-out}
+#toast.on .box{opacity:1;transform:none}
+#toast .ic{margin:0}
+@media (prefers-reduced-motion:reduce){#toast .box{transform:none}}
+#cmdk{position:fixed;inset:0;z-index:85;background:rgba(0,0,0,.65);padding:18vh 16px 0}
+#cmdk[hidden]{display:none}
+.cpanel{max-width:560px;margin:0 auto;background:var(--bg);border:1px solid var(--ink);border-radius:4px;overflow:hidden;font-family:"IBM Plex Mono",monospace;animation:cin .16s ease-out}
+@keyframes cin{from{opacity:0;transform:translateY(6px)}}
+#cq{display:block;width:100%;min-height:52px;padding:0 16px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--hi);font:400 16px "IBM Plex Mono",monospace}
+#cq:focus-visible{outline-offset:-3px}
+#cq::placeholder{color:var(--dim)}
+#clist{list-style:none;margin:0;padding:6px;max-height:calc(82vh - 130px);overflow-y:auto}
+#clist li{display:flex;align-items:center;min-height:44px;padding:6px 10px;border-radius:3px;font-size:15px;cursor:pointer}
+#clist li[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.cnone{padding:12px 16px;font-size:14px;color:var(--dim)}
+.cnone:empty{display:none}
+.chint{padding:8px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}
+</style>
+<div id="cmdk" hidden>
+  <div class="cpanel" role="dialog" aria-modal="true" aria-label="Paleta de comandos">
+    <input id="cq" type="text" role="combobox" aria-controls="clist" aria-expanded="true" aria-autocomplete="list" aria-label="Comando" placeholder="&gt; digite um comando" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <ul id="clist" role="listbox" aria-label="Comandos"></ul>
+    <p class="cnone" id="cnone" role="status"></p>
+    <p class="chint" data-en="arrow keys move · Enter open · Esc close">setas navegar · Enter abrir · Esc fechar</p>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
 <div id="prize" role="dialog" aria-modal="true" aria-label="Arquivo 100% refinado" hidden>
   <div id="yt"></div>
-  <p class="msg" data-en="&lt;b&gt;File 100% refined.&lt;/b&gt;Your reward is right here: &lt;a href=&quot;https://www.youtube.com/watch?v=dQw4w9WgXcQ&quot;&gt;open on YouTube ↗&lt;/a&gt;"><b>Arquivo 100% refinado.</b>Sua recompensa está aqui: <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">abrir no YouTube ↗</a></p>
+  <p class="msg" data-en="&lt;b&gt;File 100% refined.&lt;/b&gt;Your reward is right here: &lt;a href=&quot;https://www.youtube.com/watch?v=dQw4w9WgXcQ&quot;&gt;open on YouTube&lt;svg class=&quot;ic&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-ext&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;"><b>Arquivo 100% refinado.</b>Sua recompensa está aqui: <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">abrir no YouTube<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
   <button type="button" id="prizeBack" data-en="Back (Esc)">Voltar (Esc)</button>
   <button type="button" id="unmute" data-en="Turn sound on" hidden>Ativar som</button>
 </div>
@@ -307,9 +365,10 @@ const fill = [0, 0, 0, 0] // % refinado de cada caixa
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // ---------- idioma: PT/EN, lembrado neste navegador ----------
+const ic = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`
 const L = {
-  pt: { open: 'Testar aqui ↓', close: 'Fechar demo ↑', copied: 'E-mail copiado.', nocopy: 'Não deu para copiar aqui. Selecione o endereço acima.', nav: 'Seções', prize: 'Arquivo 100% refinado', video: 'Vídeo surpresa', desk: 'Desktop' },
-  en: { open: 'Try it here ↓', close: 'Close demo ↑', copied: 'Email copied.', nocopy: "Couldn't copy here. Select the address above.", nav: 'Sections', prize: 'File 100% refined', video: 'Surprise video', desk: 'Desktop' },
+  pt: { open: 'Testar aqui' + ic('down'), close: 'Fechar demo' + ic('upc'), palette: 'Paleta de comandos', cmds: 'Comandos', cmd: 'Comando', ph: '> digite um comando', none: 'Nenhum comando encontrado.', switched: 'Idioma: português', copied: 'E-mail copiado.', nocopy: 'Não deu para copiar aqui. Selecione o endereço acima.', nav: 'Seções', prize: 'Arquivo 100% refinado', video: 'Vídeo surpresa', desk: 'Desktop' },
+  en: { open: 'Try it here' + ic('down'), close: 'Close demo' + ic('upc'), palette: 'Command palette', cmds: 'Commands', cmd: 'Command', ph: '> type a command', none: 'No command found.', switched: 'Language: English', copied: 'Email copied.', nocopy: "Couldn't copy here. Select the address above.", nav: 'Sections', prize: 'File 100% refined', video: 'Surprise video', desk: 'Desktop' },
 }
 let lang = 'pt'
 try { lang = localStorage.getItem('lang') || (navigator.language.startsWith('pt') ? 'pt' : 'en') } catch {}
@@ -327,12 +386,26 @@ function setLang(l) {
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l))
   document.querySelector('.dock').setAttribute('aria-label', L[l].nav)
   document.getElementById('prize').setAttribute('aria-label', L[l].prize)
-  const d = document.getElementById('dOpen'); d.textContent = d.getAttribute('aria-expanded') === 'true' ? L[l].close : L[l].open
-  document.getElementById('copied').textContent = ''
+  const d = document.getElementById('dOpen'); d.innerHTML = d.getAttribute('aria-expanded') === 'true' ? L[l].close : L[l].open
+  document.querySelector('.cpanel').setAttribute('aria-label', L[l].palette)
+  document.getElementById('clist').setAttribute('aria-label', L[l].cmds)
+  const q = document.getElementById('cq'); q.placeholder = L[l].ph; q.setAttribute('aria-label', L[l].cmd)
   try { localStorage.setItem('lang', l) } catch {}
   if (typeof paint === 'function') paint()
 }
-document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)))
+const changeLang = l => { if (l === lang) return; setLang(l); toast(L[l].switched) }
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => changeLang(b.dataset.lang)))
+
+// ---------- aviso curto (toast) ----------
+const toastEl = document.getElementById('toast')
+let toastTimer = 0, toastOut = 0
+function toast(msg, icon = 'check') {
+  clearTimeout(toastTimer); clearTimeout(toastOut)
+  const box = document.createElement('div'); box.className = 'box'; box.innerHTML = ic(icon)
+  box.append(Object.assign(document.createElement('span'), { textContent: msg }))
+  toastEl.classList.remove('on'); toastEl.replaceChildren(box); box.offsetWidth; toastEl.classList.add('on')
+  toastTimer = setTimeout(() => { toastEl.classList.remove('on'); toastOut = setTimeout(() => toastEl.replaceChildren(), 220) }, 2200)
+}
 
 // ---------- caixas como menu: marcam a seção que está na tela ----------
 const setCur = id => tabs.forEach((b, i) => b.setAttribute('aria-current', SECS[i] === id))
@@ -349,10 +422,26 @@ document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'), id = a?.getAttribute('href').slice(1)
   if (SECS.includes(id)) { setCur(id); lockUntil = performance.now() + 1200 }
 })
+// Porcentagem com dígitos que rolam; o leitor de tela recebe o texto inteiro.
+function roll(el, value, suffix) {
+  if (!el.querySelector('.rv')) el.innerHTML = '<span class="sr"></span><span class="rv" aria-hidden="true"><span class="sfx"></span></span>'
+  const rv = el.querySelector('.rv'), sfx = rv.querySelector('.sfx'), digits = String(value)
+  el.querySelector('.sr').textContent = value + suffix
+  sfx.textContent = suffix
+  let cols = rv.querySelectorAll('.d')
+  for (let n = cols.length; n > digits.length; n--) rv.firstElementChild.remove()
+  for (let n = cols.length; n < digits.length; n++) {
+    const d = document.createElement('span'); d.className = 'd'
+    d.innerHTML = '<span class="s">' + [...'0123456789'].map(x => `<span>${x}</span>`).join('') + '</span>'
+    rv.prepend(d)
+  }
+  rv.offsetWidth // aplica a posição inicial antes de animar
+  rv.querySelectorAll('.s').forEach((st, i) => { st.style.transform = `translateY(-${digits[i]}em)` })
+}
 function paint() {
-  tabs.forEach((b, i) => { b.querySelector('.bp i').style.width = fill[i] + '%'; b.querySelector('.bp small').textContent = fill[i] + '%' })
+  tabs.forEach((b, i) => { b.querySelector('.bp i').style.width = fill[i] + '%'; roll(b.querySelector('.bp small'), fill[i], '%') })
   const p = Math.round(fill.reduce((a, b) => a + b, 0) / fill.length)
-  document.getElementById('pct').textContent = p + (lang === 'en' ? '% refined' : '% refinado')
+  roll(document.getElementById('pct'), p, lang === 'en' ? '% refined' : '% refinado')
   document.getElementById('pbar').style.width = p + '%'
 }
 
@@ -532,7 +621,7 @@ function run() {
 }
 dOpen.addEventListener('click', () => {
   const open = win.hidden
-  win.hidden = !open; dOpen.setAttribute('aria-expanded', open); dOpen.textContent = open ? L[lang].close : L[lang].open
+  win.hidden = !open; dOpen.setAttribute('aria-expanded', open); dOpen.innerHTML = open ? L[lang].close : L[lang].open
   if (open && !frame) run()
 })
 const size = phone => {
@@ -547,10 +636,76 @@ document.getElementById('dFull').addEventListener('click', () => { if (!frame) r
 if (innerWidth < 600) size(true)
 
 // ---------- contato ----------
-document.getElementById('copy').addEventListener('click', async () => {
-  const out = document.getElementById('copied')
-  try { await navigator.clipboard.writeText(document.getElementById('addr').textContent); out.textContent = L[lang].copied }
-  catch { out.textContent = L[lang].nocopy }
+async function copyMail() {
+  try { await navigator.clipboard.writeText(document.getElementById('addr').textContent); toast(L[lang].copied) }
+  catch { toast(L[lang].nocopy, 'copy') }
+}
+document.getElementById('copy').addEventListener('click', copyMail)
+
+// ---------- paleta de comandos ----------
+const cmdk = document.getElementById('cmdk'), cq = document.getElementById('cq'), clist = document.getElementById('clist'), kbtn = document.getElementById('kbtn')
+if (/Mac|iPhone|iPad/.test(navigator.platform)) document.getElementById('kkey').textContent = '⌘K'
+const go = id => () => tabs[SECS.indexOf(id)].click()
+const link = sel => () => document.querySelector(sel).click()
+const CMDS = [
+  { pt: 'Ir para Perfil', en: 'Go to Profile', run: go('perfil') },
+  { pt: 'Ir para Stacks', en: 'Go to Stack', run: go('stacks') },
+  { pt: 'Ir para Projetos', en: 'Go to Projects', run: go('projetos') },
+  { pt: 'Ir para Contatos', en: 'Go to Contact', run: go('contatos') },
+  { pt: 'Testar a demo do Notaí', en: 'Try the Notaí demo', run: () => { if (win.hidden) dOpen.click(); win.scrollIntoView({ block: 'start' }) } },
+  { pt: 'Copiar e-mail', en: 'Copy email', run: copyMail },
+  { pt: 'Abrir currículo (PDF)', en: 'Open resume (PDF)', run: link('.nets a[href$=".pdf"]') },
+  { pt: 'Abrir GitHub', en: 'Open GitHub', run: link('.nets a[href*="github.com"]') },
+  { pt: 'Abrir LinkedIn', en: 'Open LinkedIn', run: link('.nets a[href*="linkedin.com"]') },
+  { pt: 'Mudar para English', en: 'Mudar para português', run: () => changeLang(lang === 'pt' ? 'en' : 'pt') },
+]
+const plain = t => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+let shown = [], sel = 0, opener = null
+function mark(i) {
+  sel = shown.length ? (i + shown.length) % shown.length : 0
+  ;[...clist.children].forEach((li, n) => li.setAttribute('aria-selected', n === sel))
+  const li = clist.children[sel]
+  if (li) { cq.setAttribute('aria-activedescendant', li.id); li.scrollIntoView({ block: 'nearest' }) }
+  else cq.removeAttribute('aria-activedescendant')
+}
+function filter() {
+  shown = CMDS.filter(c => plain(c[lang]).includes(plain(cq.value.trim())))
+  clist.replaceChildren(...shown.map((c, n) => Object.assign(document.createElement('li'), { id: 'cmd' + n, role: 'option', textContent: c[lang] })))
+  cq.setAttribute('aria-expanded', shown.length > 0)
+  document.getElementById('cnone').textContent = shown.length ? '' : L[lang].none
+  mark(0)
+}
+function openCmd() {
+  if (!cmdk.hidden || partying) return
+  opener = document.activeElement
+  cmdk.hidden = false; cq.value = ''; filter(); cq.focus({ preventScroll: true })
+}
+function closeCmd() {
+  if (cmdk.hidden) return
+  cmdk.hidden = true; opener?.focus?.({ preventScroll: true })
+}
+const runCmd = c => { if (!c) return; closeCmd(); c.run() }
+kbtn.addEventListener('click', () => { kbtn.focus(); openCmd() })
+cq.addEventListener('input', filter)
+cmdk.addEventListener('mousedown', e => { if (e.target !== cq) e.preventDefault() }) // o foco fica no campo
+cmdk.addEventListener('click', e => {
+  if (e.target === cmdk) return closeCmd()
+  const li = e.target.closest('[role=option]'); if (li) runCmd(shown[[...clist.children].indexOf(li)])
+})
+clist.addEventListener('pointermove', e => { const li = e.target.closest('[role=option]'); if (li) mark([...clist.children].indexOf(li)) })
+addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'k') { e.preventDefault(); cmdk.hidden ? openCmd() : closeCmd(); return }
+  if (cmdk.hidden) {
+    if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.target.closest?.('input,textarea,select,[contenteditable]')) { e.preventDefault(); openCmd() }
+    return
+  }
+  if (e.isComposing) return
+  if (e.key === 'ArrowDown') mark(sel + 1)
+  else if (e.key === 'ArrowUp') mark(sel - 1)
+  else if (e.key === 'Enter') { if (!e.repeat) runCmd(shown[sel]) }
+  else if (e.key === 'Escape') closeCmd()
+  else if (e.key !== 'Tab') return
+  e.preventDefault()
 })
 
 setLang(lang)
